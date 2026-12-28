@@ -14,9 +14,12 @@ man ls
 
 **Output:** Displays the manual page of the `ls` command.
 
-**Interview Answer:**
-
-"The `man` command is used to access the manual pages of Linux commands. It provides detailed information about a command, including its usage, syntax, and available options."
+**Important Points:**
+- man stands for Manual.
+- It provides detailed information about Linux commands.
+- It explains the purpose, syntax, and available options of a command.
+- Press q to exit the manual page.
+- Use the arrow keys to scroll through the manual.
 
 ---
 
@@ -184,7 +187,7 @@ history -c
 
 Clears the current shell's in-memory command history.
 
-**3. `!number` – Execute a previous command**
+**3. `!number` – !number executes a command using its history number.**
 
 ```bash
 !5
@@ -231,20 +234,7 @@ document.txt: ASCII text
 
 **Important Options:**
 
-**1. `file -b` – Display only file type**
-
-```bash
-file -b document.txt
-```
-
-**Output:**
-```bash
-ASCII text
-```
-
-**Explanation:** It displays only the file type without displaying the filename.
-
-**2. `file *` – Determine types of all files**
+**1. `file *` – Determine types of all files**
 
 ```bash
 file *

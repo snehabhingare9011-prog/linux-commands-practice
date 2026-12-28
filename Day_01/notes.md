@@ -105,3 +105,34 @@ cd ..
 - A relative path does not start with `/`.
 - It depends on our current working directory.
 - It is used to access files and folders from our current location.
+
+---
+
+## Shell and Terminal in Linux
+
+### 1. Shell
+
+**Definition:** A shell is a command-line interpreter that acts as an interface between the user and the operating system. It accepts commands from the user, interprets them, and executes them through the operating system.
+
+**Examples of Shells:**
+- Bash
+- Zsh (Z Shell)
+- Fish
+
+### 2. Terminal
+
+**Definition:** A terminal is an application that provides an interface where users can enter commands and see their output.
+
+**Examples of Commands:**
+
+When we open the Linux terminal, we get a screen where we can type commands such as:
+
+```bash
+pwd
+ls
+mkdir test
+```
+
+**Remember:**
+- **Terminal:** Where we type commands and see the output.
+- **Shell:** Understands and executes the commands.
