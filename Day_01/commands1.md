@@ -1,383 +1,292 @@
-## 12. `man` – Manual
+# 🐧 Day 01 – Linux Basic Commands
 
-**Definition:** The `man` command stands for Manual. It is used to display detailed information about Linux commands, including their purpose, syntax, and available options.
-
-**Syntax:**
-```bash
-man command_name
-```
-
-**Example:**
-```bash
-man ls
-```
-
-**Output:** Displays the manual page of the `ls` command.
-
-**Interview Answer:**
-
-"The `man` command is used to access the manual pages of Linux commands. It provides detailed information about a command, including its usage, syntax, and available options."
+> Learning and practicing essential Linux commands with syntax, examples, and interview explanations.
 
 ---
 
-## 13. `clear` – Clear Screen
+## 1. `pwd` – Print Working Directory
 
-**Purpose:** The `clear` command is used to clear the visible content of the terminal screen and provide a clean workspace.
-
-**Syntax:**
-```bash
-clear
-```
+**Purpose:** It is used to display the absolute path of the current working directory.
 
 **Example:**
+
 ```bash
-clear
+pwd
 ```
-
-**Important:**
-- It clears the visible terminal screen.
-- It does not delete previously executed commands from shell history.
-- Previous commands can still be accessed using the Up Arrow key.
-
-**Interview Answer:**
-
-"The `clear` command is used to clear the terminal screen. It provides a clean workspace, but it does not delete previously executed commands from shell history."
 
 ---
 
-## 14. `whoami` – Who Am I
+## 2. `ls` – List
 
-**Purpose:** The `whoami` command displays the username of the currently logged-in user.
+**Purpose:** Displays the files and directories present in the current directory.
 
-**Syntax:**
-```bash
-whoami
-```
+### 1. `ls -l` – Long Listing Format
 
-**Example:**
-```bash
-whoami
-```
+Displays detailed information about files and directories, such as:
 
-**Output:**
-```bash
-sneha
-```
+- Permissions
+- Owner
+- Group
+- File size
+- Last modification date
+- File name
 
-**Interview Answer:**
+### 2. `ls -a` – All Files
 
-"The `whoami` command is used to display the username of the currently logged-in user. It helps us identify which user is currently executing commands in the terminal."
+Displays all files and directories, including hidden files.
 
----
+In Linux, hidden files usually start with a dot (`.`), such as `.bashrc`.
 
-## 15. `tail` – Display Last Lines of a File
+### 3. `ls -al`
 
-**Purpose:** The `tail` command is used to display the last 10 lines of a file by default.
+It displays:
 
-**Syntax:**
-```bash
-tail filename
-```
-
-**Example:**
-```bash
-tail file.txt
-```
-
-**Output:** Displays the last 10 lines of `file.txt`.
-
-**Important Options:**
-
-**1. `tail -n` – Display specific number of last lines**
-
-```bash
-tail -n 5 file.txt
-```
-
-**Interview Answer:**
-
-"The `tail` command in Linux is used to display the last 10 lines of a file by default. We can use the `-n` option to display a specific number of lines."
+- All files, including hidden files.
+- Detailed information about every file and directory.
 
 ---
 
-## 16. `head` – Display First Lines of a File
+## 3. `cd` – Change Directory
 
-**Purpose:** The `head` command is used to display the first 10 lines of a file by default.
+**Purpose:** It is used to navigate from one directory to another.
 
-**Syntax:**
-```bash
-head filename
-```
-
-**Example:**
-```bash
-head file.txt
-```
-
-**Output:** Displays the first 10 lines of `file.txt`.
-
-**Important Options:**
-
-**1. `head -n` – Display specific number of first lines**
+**Examples:**
 
 ```bash
-head -n 5 file.txt
+cd Documents        # Moves into the Documents directory.
+cd ..               # Move to the parent directory
+cd ~                # Move to the home directory
+cd /                # Move to the root directory
 ```
-
-Displays the first 5 lines of the file.
-
-**2. `head -n 20`**
-
-```bash
-head -n 20 file.txt
-```
-
-Displays the first 20 lines.
-
-**Interview Answer:**
-
-"The `head` command in Linux is used to display the first 10 lines of a file by default. We can use the `-n` option to display a specific number of lines."
 
 ---
 
-## Difference Between `head` and `tail`
+## 4. `mkdir` – Make Directory
+
+**Definition:** The `mkdir` command is used to create a new directory (folder) in Linux.
+
+**Syntax:**
+
+```bash
+mkdir directory_name
+```
+
+**Examples:**
+
+### 1. Create a Single Directory
+
+```bash
+mkdir projects
+```
+
+This command creates a directory named `projects`.
+
+### 2. Create Nested Directories Using `-p`
+
+```bash
+mkdir -p project/frontend/react
+```
+
+This command creates nested directories (`project`, `frontend`, and `react`), including their parent directories if they do not already exist.
+
+**Interview Answer:**
+
+"The `mkdir` command stands for Make Directory. It is used to create new directories in Linux. We can use the `-p` option to create nested directories, including parent directories if they do not exist."
+
+---
+
+## 5. `rmdir` – Remove Directory
+
+**Definition:** The `rmdir` command removes only empty directories. It cannot remove directories containing files.
+
+**Syntax:**
+
+```bash
+rmdir directory_name
+```
+
+---
+
+## 6. `touch` – Create an Empty File
+
+**Definition:** The touch command is used to create empty files in Linux. If the file already exists, it updates its timestamps instead of creating a new file.
+
+**Examples:**
+
+### 1. Create a Single File
+
+```bash
+touch index.html
+```
+
+This command creates an empty file named `index.html`.
+
+### 2. Create Multiple Files
+
+```bash
+touch index.html style.css script.js
+```
+
+This command creates three empty files: `index.html`, `style.css`, and `script.js`.
+
+### 3. Update the Timestamp of an Existing File
+
+```bash
+touch index.html
+```
+
+If the file already exists, this command updates its access and modification timestamps.
+
+---
+
+## 7. `vim` – Vi Improved
+
+**Definition:** Vim is a command-line text editor in Linux. It is used to create, edit, modify and save files directly from the terminal.
+
+**Examples:**
+
+### 1. Create or Open a File
+
+```bash
+vim index.html
+```
+
+This command opens the `index.html` file. If the file does not exist, Vim creates it when you save it.
+
+### 2. Enter Insert Mode
+
+Press `i` to start inserting or editing text.
+
+### 3. Save and Exit
+
+Press `Esc` and type:
 
 | Command | Purpose |
 |---|---|
-| `head` | Displays the first 10 lines by default. |
-| `tail` | Displays the last 10 lines by default. |
-| `head -n 5 file.txt` | Displays the first 5 lines. |
-| `tail -n 5 file.txt` | Displays the last 5 lines. |
+| `:w` | Save the file |
+| `:q` | Quit Vim |
+| `:wq` | Save and quit |
+| `:q!` | Quit without saving |
 
-## 17. `history` – Command History
+---
 
-**Purpose:** The `history` command is used to display the list of previously executed commands in the terminal.
+## 8. `cat` – Concatenate
+
+**Definition:** The `cat` command stands for Concatenate. It is used to display the contents of a file, create files, and combine the contents of multiple files in Linux.
+
+**Examples:**
+
+### 1. Display the Contents of a File
+
+```bash
+cat index.html
+```
+
+This command displays the contents of `index.html` in the terminal.
+
+### 2. Create a New File
+
+```bash
+cat > file.txt
+```
+
+This command creates a new file. You can type content and press `Ctrl + D` to save and exit.
+
+### 3. Display Multiple Files
+
+```bash
+cat file1.txt file2.txt
+```
+
+This command displays the contents of both files.
+
+### 4. Combine Multiple Files into One File
+
+```bash
+cat file1.txt file2.txt > combined.txt
+```
+
+This command combines the contents of `file1.txt` and `file2.txt` into `combined.txt`.
+
+---
+
+## 9. `cp` – Copy
+
+**Definition:** The cp command stands for Copy. It is used to create a copy of files or directories.
+
+For example, if I want to create a copy of `notes.txt` named `backup.txt`, I use:
+
+```bash
+cp notes.txt backup.txt
+```
+
+---
+
+## 10. `mv` – Move
+
+**Definition:** The `mv` command is used to move files and directories from one location to another. It is also used to rename files and directories in Linux.
 
 **Syntax:**
-```bash
-history
-```
-
-**Example:**
-```bash
-history
-```
-
-**Output:**
-Displays the previously executed commands along with their command numbers.
-
-**Important Options:**
-
-**1. `history 5` – Display last 5 commands**
 
 ```bash
-history 5
+mv source destination
 ```
 
-Displays the last 5 commands executed in the terminal.
+**Examples:**
 
-**2. `history -c` – Clear command history**
+### 1. Move a File into Another Directory
 
 ```bash
-history -c
+mv file.txt Documents/
 ```
 
-Clears the current shell's in-memory command history.
+This command moves `file.txt` into the `Documents` directory without changing its name.
 
-**3. `!number` – Execute a previous command**
+### 2. Rename a File
 
 ```bash
-!5
+mv old.txt new.txt
 ```
 
-Executes the command with history number 5.
+This command renames `old.txt` to `new.txt` while keeping it in the same directory.
 
-**4. `!!` – Execute the previous command**
+---
+
+## 11. `rm` – Remove
+
+**Definition:** The `rm` command stands for Remove. It is used to delete files and directories in Linux.
+
+**Examples:**
+
+### 1. Delete a File
 
 ```bash
-!!
+rm notes.txt
 ```
 
-Executes the last executed command again.
+This command deletes the `notes.txt` file.
+
+### 2. Delete a Directory and Its Contents
+
+```bash
+rm -r foldername
+```
+
+This command deletes the specified directory along with all its files and subdirectories.
+
+### 3. Delete a File with Confirmation
+
+```bash
+rm -i notes.txt
+```
+
+This command asks for confirmation before deleting the file.
 
 **Interview Answer:**
 
-"The `history` command in Linux is used to display previously executed commands in the terminal. It helps users view and reuse commands without typing them again. We can also use `history -c` to clear the current shell's in-memory history."
+"The `rm` command stands for Remove. It is used to delete files and directories in Linux. We use `rm` to delete individual files and `rm -r` to delete directories along with their contents. We can also use the `-i` option to ask for confirmation before deleting the file."
 
-**Important:**
-- `history` displays previously executed commands.
-- `history 5` displays the last 5 commands.
-- `!!` repeats the last command.
-- `!number` executes a command using its history number.
+**Important:** Use the `rm` command carefully because deleted files generally do not go to the recycle bin and may be difficult to recover.
 
-## 18. `file` – Determine File Type
+---
 
-**Purpose:** The `file` command is used to identify the type of a file. It tells us whether a file is a text file, image, PDF, executable, or another type of file.
-
-**Syntax:**
-```bash
-file filename
-```
-
-**Example:**
-```bash
-file document.txt
-```
-
-**Output:**
-```bash
-document.txt: ASCII text
-```
-
-**Important Options:**
-
-**1. `file -b` – Display only file type**
-
-```bash
-file -b document.txt
-```
-
-**Output:**
-```bash
-ASCII text
-```
-
-**Explanation:** It displays only the file type without displaying the filename.
-
-**2. `file *` – Determine types of all files**
-
-```bash
-file *
-```
-
-**Example Output:**
-```bash
-document.txt: ASCII text
-image.png: PNG image data
-report.pdf: PDF document
-```
-**Explanation:** It displays the file types of all files in the current directory.
-
-## 19. `wc` – Word Count
-
-**Purpose:** The `wc` command stands for Word Count. It is used to count the number of lines, words, and characters (bytes) in a file.
-
-**Syntax:**
-```bash
-wc filename
-```
-
-**Example:**
-```bash
-wc file.txt
-```
-
-**Output:**
-```bash
-5  20  120 file.txt
-```
-
-**Explanation:**
-- `5` – Number of lines.
-- `20` – Number of words.
-- `120` – Number of bytes.
-- `file.txt` – Filename.
-
-## 20. `date` – Display Date and Time
-
-**Purpose:** The `date` command is used to display the current system date and time in the terminal.
-
-**Syntax:**
-```bash
-date
-```
-
-**Example:**
-```bash
-date
-```
-
-**Output:**
-```bash
-Sun Dec 27 23:14:00 IST 2026
-```
-
-**Important Options:**
-
-**1. `date +%d` – Display day**
-
-```bash
-date +%d
-```
-
-**Output:**
-```bash
-27
-```
-
-Displays the current day of the month.
-
-**2. `date +%m` – Display month**
-
-```bash
-date +%m
-```
-
-**Output:**
-```bash
-12
-```
-
-Displays the current month in numeric format.
-
-**3. `date +%Y` – Display year**
-
-```bash
-date +%Y
-```
-
-**Output:**
-```bash
-2026
-```
-
-Displays the current year.
-
-**4. `date +%H:%M:%S` – Display time**
-
-```bash
-date +%H:%M:%S
-```
-
-**Output:**
-```bash
-23:14:00
-```
-
-Displays the current time in hours, minutes, and seconds (24-hour format).
-
-**5. `date "+%d-%m-%Y"` – Display formatted date**
-
-```bash
-date "+%d-%m-%Y"
-```
-
-**Output:**
-```bash
-27-12-2026
-```
-
-Displays the date in DD-MM-YYYY format.
-
-**Interview Answer:**
-
-"The `date` command in Linux is used to display the current system date and time. We can also use formatting options such as `%d`, `%m`, and `%Y` to display the day, month, and year in a specific format."
-
-**Important:**
-- `date` – Displays current date and time.
-- `%d` – Day of the month.
-- `%m` – Month.
-- `%Y` – Four-digit year.
-- `%H` – Hour (24-hour format).
-- `%M` – Minutes.
-- `%S` – Seconds.
