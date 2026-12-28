@@ -24,11 +24,11 @@ pwd
 
 Displays detailed information about files and directories, such as:
 
-- Permissions
+- Permissions:Shows who can read, write, or execute a file.
 - Owner
 - Group
-- File size
-- Last modification date
+- File size in bytes
+- Last modification date and time
 - File name
 
 ### 2. `ls -a` – All Files
@@ -214,13 +214,25 @@ This command combines the contents of `file1.txt` and `file2.txt` into `combined
 
 **Definition:** The cp command stands for Copy. It is used to create a copy of files or directories.
 
-For example, if I want to create a copy of `notes.txt` named `backup.txt`, I use:
+**Example 1: Copy a File**
 
 ```bash
 cp notes.txt backup.txt
 ```
 
----
+**Use:** This command creates a copy of `notes.txt` named `backup.txt` in the same directory.
+
+**Example 2: Copy a Directory**
+
+```bash
+cp -r Documents Backup 
+```
+
+**Use:** This command copies the Documents directory and all its contents into a new directory named Backup.
+
+**Interview Answer:**
+
+"The `cp` command is used to create copy of files and directories. We use the `-r` option to copy directories along with their contents."
 
 ## 10. `mv` – Move
 
@@ -290,3 +302,10 @@ This command asks for confirmation before deleting the file.
 
 ---
 
+### In Linux, -r stands for recursive.
+It means applying an operation to a directory and all the files and subdirectories inside it.
+
+**Important Points**
+- -r means recursive.
+- It is commonly used with cp and rm.
+- It allows commands to work on directories and their contents.
