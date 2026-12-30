@@ -250,7 +250,7 @@ report.pdf: PDF document
 
 ## 19. `wc` – Word Count
 
-**Purpose:** The `wc` command stands for Word Count. It is used to count the number of lines, words, and characters (bytes) in a file.
+**Purpose:** The `wc` command stands for Word Count. It is used to count the number of lines, words, characters, and bytes in a file.
 
 **Syntax:**
 ```bash
@@ -272,6 +272,17 @@ wc file.txt
 - `20` – Number of words.
 - `120` – Number of bytes.
 - `file.txt` – Filename.
+
+### Important Options
+
+| Command | Purpose |
+|---|---|
+| `wc -l document.txt` | Counts the total number of lines in a file. |
+| `wc -w document.txt` | Counts the total number of words in a file. |
+| `wc -c document.txt` | Counts the total number of bytes in a file. |
+| `wc -m document.txt` | Counts the total number of characters in a file. |
+
+---
 
 ## 20. `date` – Display Date and Time
 
